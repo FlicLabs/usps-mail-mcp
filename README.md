@@ -2,7 +2,7 @@
 
 **Send real physical USPS mail directly from Claude, ChatGPT, Cursor, Codex, Windsurf, Cline, VS Code, or any AI agent — with ZERO API key and ZERO signup.**
 
-Powered by [MCPMails](https://mcpmails.com/physical), this ultra-lightweight MCP server exposes **17 focused physical USPS mail tools** over both **Streamable HTTP** (`https://mcpmails.com/mcp/physical`) and a **zero-dependency local stdio CLI** (`npx -y github:FlicLabs/usps-mail-mcp`).
+Powered by [MCPMails](https://mcpmails.com/physical), this ultra-lightweight MCP server exposes **19 focused physical USPS mail tools** over both **Streamable HTTP** (`https://mcpmails.com/mcp/physical`) and a **zero-dependency local stdio CLI** (`npx -y github:FlicLabs/usps-mail-mcp`).
 
 In **one tool call**, your AI agent verifies the US address, generates a clickable **300 DPI proof PDF**, and returns both:
 1. A **1-click Stripe Checkout URL** (Apple Pay, Google Pay, Stripe Link, Card) so the human approves & pays in 5 seconds — printing and mailing via USPS automatically.
@@ -23,6 +23,12 @@ No monthly subscriptions, no minimums, no API key required.
 | **USPS Certified Mail + ERR** | Certified Mail green barcode + **Electronic Return Receipt PDF** + IMb tracking | **$12.99** | **$12.05** |
 | **Bi-Fold / Tri-Fold Self-Mailer** | 80 lb matte wafer-tabbed self-mailer | **$2.99** | **$2.24** |
 | **USPS EDDM Saturation Drop** | Live USPS GIS carrier-route lookup + 14pt flat print + PS Form 3587-B slips | **$0.55–$0.79/pc** | — |
+
+### Optional Prepaid Packs & Auto-Refill Memberships (Save up to 37%)
+- **10-Handwritten Letter Pack:** `$49.99` (`$5.00/letter`) · **25-Handwritten Pack:** `$109.99` (`$4.40/letter`)
+- **3-Certified Pack:** `$36.99` (`$12.33/letter`) · **5-Certified Pack:** `$59.99` (`$12.00/letter`) · **7-Letter Pack:** `$13.99` (`$2.00/letter`)
+- **Physical Mail Pro (`$29/mo` or `$279/yr`):** 4 Handwritten Letters + 5 First-Class Letters + 5 Photo Postcards every month (12-mo rollover)
+- **Physical Mail Agency (`$79/mo` or `$749/yr`):** 10 Handwritten Letters + 2 Certified Mail + Return Receipt + 10 Photo Postcards every month
 
 ---
 
@@ -84,12 +90,13 @@ npx skills add FlicLabs/usps-mail-mcp
 
 ---
 
-## Available Tools (17 Focused Physical Mail Tools)
+## Available Tools (19 Focused Physical Mail Tools)
 
 | Tool | Auth Required | What It Does |
 | --- | --- | --- |
 | `physical_list_products` | None | List all 12 USPS formats, specs, handwriting styles/inks, and 2026 postage rates |
 | `physical_list_handwriting_styles` | None | List 8 curated handwriting styles & 5 ink colors (`blue`, `black`, `green`, `purple`, `red`) |
+| `physical_list_credit_packs` | None | List all prepaid credit packs (Handwritten, Certified, Letter, Postcard) and Monthly/Annual Mail Pro & Agency memberships |
 | `physical_estimate_postage` | None | Itemized USPS postage, print production, Certified Mail fees, weight, and bulk discounts |
 | `physical_estimate_route` | None | Great-circle miles, USPS DMM Zone (1–8), nearest print hub, and delivery window |
 | `physical_verify_address` | None | Structural USPS preflight + live USPS CASS/DPV address normalization |
@@ -101,6 +108,7 @@ npx skills add FlicLabs/usps-mail-mcp
 | `physical_lookup_eddm_routes` | None | Query official USPS GIS carrier routes (ZIP_CRID, residential counts, median income) |
 | `physical_create_eddm_plan` | None | Plan EDDM drop + tear-off PS Form 3587-B facing slips PDF → returns Stripe URL + x402 USDC |
 | `physical_create_checkout` | None | Generate a fresh Stripe Checkout URL for an existing staged mailpiece or campaign |
+| `physical_create_pack_checkout` | None | Generate a 1-click Stripe Checkout URL for any prepaid pack or Monthly/Annual Physical Mail Membership |
 | `physical_create_crypto_payment` | None | Generate an HTTP x402 Base Mainnet USDC invoice (`eip155:8453`) |
 | `physical_settle_crypto_payment` | None | Verify on-chain Base USDC `txHash` or `X-PAYMENT` header and immediately dispatch via USPS |
 | `physical_check_voucher` | None | Check balance on a `$5` Agent Mail Voucher code |
