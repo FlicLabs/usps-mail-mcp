@@ -1,0 +1,39 @@
+name: Validate Manifests & Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run unit tests
+        run: npm test
+      - name: Validate JSON manifests
+        run: |
+          node -e '
+            const fs = require("fs");
+            const files = [
+              "package.json",
+              "server.json",
+              "glama.json",
+              ".mcp.json",
+              "plugin.json",
+              "mcp.json",
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              ".cursor-plugin/plugin.json",
+              ".cursor-plugin/marketplace.json",
+              ".codex-plugin/plugin.json"
+            ];
+            for (const f of files) {
+              JSON.parse(fs.readFileSync(f, "utf8"));
+              console.log("OK:", f);
+            }
+          '

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.mcpmails/usps-certified-handwritten-postcards",
+  "title": "USPS Physical Mail, Certified Mail & Handwritten Letters MCP (Zero-Auth)",
+  "description": "Send real USPS letters, Certified Mail, handwritten notes & postcards via Stripe/x402. No API key.",
+  "version": "1.0.0",
+  "websiteUrl": "https://mcpmails.com/physical",
+  "icons": [
+    {
+      "src": "https://mcpmails.com/logo-mark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://mcpmails.com/share/home.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1200x630"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/FlicLabs/usps-mail-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcpmails.com/mcp/physical"
+    }
+  ]
+}

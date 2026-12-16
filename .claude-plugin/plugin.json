@@ -1,0 +1,17 @@
+{
+  "name": "usps-mail-mcp",
+  "version": "1.0.0",
+  "description": "Zero-API-key MCP server for sending real USPS letters ($2.49), Handwritten Letters ($5.99), Certified Mail ($12.99), photo postcards ($1.99), and EDDM drops via Stripe Checkout or Base USDC x402.",
+  "author": {
+    "name": "MCPMails",
+    "email": "hello@mcpmails.com",
+    "url": "https://mcpmails.com/physical"
+  },
+  "homepage": "https://mcpmails.com/physical",
+  "repository": "https://github.com/FlicLabs/usps-mail-mcp",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://mcpmails.com/privacy",
+  "keywords": ["mcp", "usps", "physical-mail", "certified-mail", "handwritten-letters", "postcards", "eddm", "x402"],
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}
