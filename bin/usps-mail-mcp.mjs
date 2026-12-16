@@ -11,7 +11,7 @@
 
 import readline from 'node:readline';
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const DEFAULT_ENDPOINT = process.env.USPS_MAIL_MCP_URL || process.env.MCPMAILS_MCP_URL || 'https://mcpmails.com/mcp/physical';
 const API_KEY = (process.env.MCPMAILS_API_KEY || '').trim();
 
