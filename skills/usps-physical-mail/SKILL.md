@@ -11,7 +11,7 @@ license: MIT
 compatibility: Works with any MCP client supporting Streamable HTTP or Node.js 18+ stdio (Claude Code, Claude Desktop, ChatGPT, Cursor, Codex, Windsurf, Cline, Zed, VS Code, Antigravity, OpenClaw).
 metadata:
   author: FlicLabs
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: https://mcpmails.com/physical
   repository: https://github.com/FlicLabs/usps-mail-mcp
 ---
@@ -34,6 +34,10 @@ Use this skill whenever a user asks you to print and mail real physical USPS mai
 | 8.5" × 11" Handwritten Letter (windowless + real Forever stamp) | `physical_create_handwritten_letter` | $5.99 | $4.49 |
 | USPS Certified Mail + Electronic Return Receipt | `physical_create_letter` (`productId: "certified_mail"`) | $12.99 | $12.05 |
 | USPS EDDM Carrier-Route Saturation Drop | `physical_lookup_eddm_routes` + `physical_create_eddm_plan` | $0.55–$0.79/pc | — |
+
+### Optional Prepaid Packs & Monthly/Annual Memberships (Zero-Auth Checkout)
+- Call `physical_list_credit_packs` to inspect packs (`handwritten_pack_10` $49.99, `handwritten_pack_25` $109.99, `certified_pack_5` $59.99, `letter_pack_7` $13.99, `postcard_pack_10` $14.99) and recurring plans (`physical_mail_pro_monthly` $29/mo, `physical_mail_pro_annual` $279/yr, `physical_mail_agency_monthly` $79/mo, `physical_mail_agency_annual` $749/yr).
+- Call `physical_create_pack_checkout({ packId, customerEmail })` to generate a live 1-click Stripe Checkout URL with zero API key.
 
 ## Workflow
 
