@@ -2,7 +2,7 @@
 
 **Send real physical USPS mail directly from Claude, ChatGPT, Cursor, Codex, Windsurf, Cline, VS Code, or any AI agent — with ZERO API key and ZERO signup.**
 
-Powered by [MCPMails](https://mcpmails.com/physical), this ultra-lightweight MCP server exposes **17 focused physical USPS mail tools** over both **Streamable HTTP** (`https://mcpmails.com/mcp/physical`) and a **zero-dependency local stdio CLI** (`npx -y usps-mail-mcp`).
+Powered by [MCPMails](https://mcpmails.com/physical), this ultra-lightweight MCP server exposes **17 focused physical USPS mail tools** over both **Streamable HTTP** (`https://mcpmails.com/mcp/physical`) and a **zero-dependency local stdio CLI** (`npx -y github:FlicLabs/usps-mail-mcp`).
 
 In **one tool call**, your AI agent verifies the US address, generates a clickable **300 DPI proof PDF**, and returns both:
 1. A **1-click Stripe Checkout URL** (Apple Pay, Google Pay, Stripe Link, Card) so the human approves & pays in 5 seconds — printing and mailing via USPS automatically.
@@ -39,7 +39,7 @@ claude mcp add --transport http usps-mail https://mcpmails.com/mcp/physical
   "mcpServers": {
     "usps-mail": {
       "command": "npx",
-      "args": ["-y", "usps-mail-mcp"]
+      "args": ["-y", "github:FlicLabs/usps-mail-mcp"]
     }
   }
 }
@@ -75,7 +75,7 @@ url = "https://mcpmails.com/mcp/physical"
 ```
 
 ### Windsurf / Cline / Roo Code / Zed / OpenCode / Antigravity
-Use either the remote Streamable HTTP endpoint `https://mcpmails.com/mcp/physical` or the zero-dependency stdio command `npx -y usps-mail-mcp`.
+Use either the remote Streamable HTTP endpoint `https://mcpmails.com/mcp/physical` or the zero-dependency stdio command `npx -y github:FlicLabs/usps-mail-mcp`.
 
 ### Install Agent Skill (`skills.sh` / Claude Code / Codex / OpenClaw)
 ```bash

@@ -23,7 +23,7 @@ Use this skill whenever a user asks you to print and mail real physical USPS mai
 ## Connect (Zero API Key)
 
 - **Streamable HTTP MCP:** `https://mcpmails.com/mcp/physical`
-- **Local stdio bridge (Node 18+, zero deps):** `npx -y usps-mail-mcp`
+- **Local stdio bridge (Node 18+, zero deps):** `npx -y github:FlicLabs/usps-mail-mcp`
 
 ## Pricing (All-In: Printing + Envelope + Verified July 12, 2026 USPS Postage)
 
