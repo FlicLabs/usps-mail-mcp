@@ -8,8 +8,8 @@
     {
       "name": "usps-mail-mcp",
       "source": ".",
-      "description": "Zero-API-key USPS Physical Mail, Certified Mail, Handwritten Letters ($5.99) & Photo Postcards MCP server via 1-click Stripe Checkout or HTTP x402 Base USDC.",
-      "version": "1.0.0",
+      "description": "Get free USPS quotes and PDF proofs. Pay with Stripe or USDC on Base to send mail.",
+      "version": "1.5.0",
       "author": {
         "name": "MCPMails",
         "email": "hello@mcpmails.com"

@@ -8,8 +8,8 @@
     {
       "name": "usps-mail-mcp",
       "source": ".",
-      "description": "Zero-API-key USPS Physical Mail, Certified Mail & Handwritten Letters MCP server.",
-      "version": "1.0.0",
+      "description": "Get free USPS quotes and PDF proofs. Pay with Stripe or USDC on Base to send mail.",
+      "version": "1.5.0",
       "author": {
         "name": "MCPMails",
         "email": "hello@mcpmails.com"

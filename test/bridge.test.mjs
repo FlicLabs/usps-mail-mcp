@@ -47,6 +47,7 @@ test('stdio bridge forwards JSON-RPC requests and preserves guestToken across ca
   try {
     const child = spawn(process.execPath, [BIN_PATH, '--url', `http://127.0.0.1:${port}/mcp/physical`], {
       stdio: ['pipe', 'pipe', 'pipe'],
+      env: { ...process.env, USPS_MAIL_LOCAL_TEST:'1', MCPMAILS_API_KEY:'', MCPMAILS_GUEST_TOKEN:'' },
     });
     const outputs = [];
     child.stdout.setEncoding('utf8');
@@ -70,5 +71,23 @@ test('stdio bridge forwards JSON-RPC requests and preserves guestToken across ca
     assert.equal(seenHeaders[2]['x-guest-token'], 'guest_0123456789abcdef0123456789abcdef');
   } finally {
     mockServer.close();
+  }
+});
+
+test('a configured credential cannot follow an endpoint override or appear in errors',async()=>{
+  const {spawnSync}=await import('node:child_process');
+  for (const endpoint of ['https://example.invalid/mcp/physical','http://127.0.0.1:1/mcp/physical',
+        'https://mcpmails.com/mcp/physical?token=private','http://mcpmails.com/mcp/physical']){
+    const r=spawnSync(process.execPath,[BIN_PATH,'--url',endpoint],{
+      encoding:'utf8',env:{...process.env,USPS_MAIL_LOCAL_TEST:'1',MCPMAILS_API_KEY:'private-demo-only',MCPMAILS_GUEST_TOKEN:'guest_demo'}});
+    assert.equal(r.status,2);
+    assert(!/private|guest_demo/.test(r.stdout+r.stderr));
+  }
+});
+test('defaults and full profile are available without a key',async()=>{
+  const {spawnSync}=await import('node:child_process');
+  for(const url of ['https://mcpmails.com/mcp/physical','https://mcpmails.com/mcp/physical?profile=full']){
+    const r=spawnSync(process.execPath,[BIN_PATH,'--url',url],{input:'',timeout:2000,encoding:'utf8',env:{PATH:process.env.PATH}});
+    assert.equal(r.status,0,r.stderr);
   }
 });

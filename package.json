@@ -1,8 +1,8 @@
 {
   "name": "usps-mail-mcp",
-  "version": "1.1.0",
+  "version": "1.5.0",
   "mcpName": "com.mcpmails/usps-certified-handwritten-postcards",
-  "description": "Zero-API-key MCP server (19 tools) for sending real USPS letters ($2.49), Handwritten Letters ($5.99), Certified Mail ($12.99), photo postcards ($1.99), EDDM drops, prepaid credit packs, and monthly/annual mail memberships via Stripe Checkout or HTTP x402 Base USDC.",
+  "description": "Get free USPS quotes and PDF proofs. Pay with Stripe or USDC on Base to send mail.",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -42,7 +42,7 @@
     "eddm",
     "snail-mail",
     "direct-mail",
-    "x402",
+    "usdc",
     "stripe",
     "claude",
     "cursor",

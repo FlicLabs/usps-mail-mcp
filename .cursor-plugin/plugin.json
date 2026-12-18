@@ -1,7 +1,7 @@
 {
   "name": "usps-mail-mcp",
-  "version": "1.0.0",
-  "description": "Send real USPS letters, Certified Mail, Handwritten Letters ($5.99), and photo postcards with zero API key via 1-click Stripe Checkout or x402 Base USDC.",
+  "version": "1.5.0",
+  "description": "Get free USPS quotes and PDF proofs. Pay with Stripe or USDC on Base to send mail.",
   "author": {
     "name": "MCPMails",
     "email": "hello@mcpmails.com"

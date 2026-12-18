@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "usps-mail-mcp",
-  "version": "1.0.0",
-  "description": "Zero-API-key MCP server and skill for sending real USPS letters, Certified Mail, Handwritten Letters ($5.99), postcards, and EDDM drops via Stripe Checkout or Base USDC x402.",
+  "version": "1.5.0",
+  "description": "Get free USPS quotes and PDF proofs. Pay with Stripe or USDC on Base to send mail.",
   "license": "MIT",
   "homepage": "https://mcpmails.com/physical",
   "repository": "https://github.com/FlicLabs/usps-mail-mcp",
@@ -13,6 +13,6 @@
     "certified-mail",
     "handwritten-letters",
     "postcards",
-    "x402"
+    "usdc"
   ]
 }

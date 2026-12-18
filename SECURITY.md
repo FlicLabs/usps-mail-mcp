@@ -8,6 +8,6 @@ We will acknowledge receipt within 48 hours and coordinate a fix before public d
 
 ## Payment & Execution Guardrails
 
-- Unauthenticated calls to `https://mcpmails.com/mcp/physical` can only stage drafts and generate Stripe Checkout URLs or HTTP x402 Base Mainnet USDC invoices — they can never print or mail physical USPS pieces without verified payment.
-- No payment card data ever passes through the MCP server or local stdio bridge; card/Apple Pay/Link settlements happen directly on Stripe Checkout (`checkout.stripe.com`).
-- Optional `MCPMAILS_API_KEY` credentials are sent exclusively to the configured HTTPS MCPMails endpoint via the `Authorization: Bearer` header.
+- Use `/mcp` for postal mail and email or `/mcp/physical` for postal mail only. Guests can get quotes and proofs. Adding `?profile=full` lists more tools without granting permissions. Keep agent keys, guest tokens, postal addresses, proof links and signatures private.
+- Pay on the Stripe checkout page. Direct Base USDC orders require the sending wallet’s signature.
+- The local bridge sends `MCPMAILS_API_KEY` and saved guest tokens only to `https://mcpmails.com`. It rejects redirects.

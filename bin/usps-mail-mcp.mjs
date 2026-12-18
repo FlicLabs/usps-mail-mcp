@@ -6,12 +6,12 @@
  * Works with ZERO API key and ZERO signup:
  * AI agents stage mailpieces and immediately receive a 300 DPI proof PDF,
  * a 1-click Stripe Checkout URL (Apple Pay / Stripe Link / Card), and an
- * HTTP x402 Base Mainnet USDC invoice.
+ * order-specific Base USDC invoice for wallet signature.
  */
 
 import readline from 'node:readline';
 
-const VERSION = '1.1.0';
+const VERSION = '1.5.0';
 const DEFAULT_ENDPOINT = process.env.USPS_MAIL_MCP_URL || process.env.MCPMAILS_MCP_URL || 'https://mcpmails.com/mcp/physical';
 const API_KEY = (process.env.MCPMAILS_API_KEY || '').trim();
 
@@ -24,10 +24,10 @@ if (args.includes('--help') || args.includes('-h')) {
   process.stdout.write(
     `usps-mail-mcp v${VERSION} — Zero-Auth USPS Physical Mail, Certified Mail & Handwritten Letters MCP\n\n` +
       `Usage:\n` +
-      `  npx -y usps-mail-mcp [--url https://mcpmails.com/mcp/physical]\n\n` +
+      `  npx -y github:FlicLabs/usps-mail-mcp [--url https://mcpmails.com/mcp/physical]\n\n` +
       `Environment (all optional):\n` +
-      `  USPS_MAIL_MCP_URL   Override Streamable HTTP endpoint (default: https://mcpmails.com/mcp/physical)\n` +
-      `  MCPMAILS_API_KEY    Optional workspace Bearer key (not required for Stripe/x402 checkout)\n`,
+      `  USPS_MAIL_MCP_URL   Set the official Streamable HTTP endpoint (default: https://mcpmails.com/mcp/physical)\n` +
+      `  MCPMAILS_API_KEY    Optional workspace Bearer key (not required for Stripe or signed USDC checkout)\n`,
   );
   process.exit(0);
 }
@@ -39,6 +39,20 @@ if (urlFlagIdx !== -1 && args[urlFlagIdx + 1]) {
 }
 
 let sessionGuestToken = (process.env.MCPMAILS_GUEST_TOKEN || '').trim() || null;
+
+// Never send a saved key, guest token, payment authorization or personal mail to a custom host.
+let target;
+try {target=new URL(endpoint);} catch {}
+const trusted=target?.origin==='https://mcpmails.com';
+const testOnly=target?.protocol==='http:' && target?.hostname==='127.0.0.1' &&
+  process.env.USPS_MAIL_LOCAL_TEST==='1' && !API_KEY && !sessionGuestToken;
+if ((!trusted&&!testOnly)||target.username||target.password||target.hash||
+    !['/mcp/physical','/api/mcp/physical','/mcp','/api/mcp'].includes(target.pathname)||
+    !['','?profile=full'].includes(target.search)) {
+  process.stderr.write('Use https://mcpmails.com/mcp/physical or the official expanded profile.\n');
+  process.exit(2);
+}
+endpoint=target.href;
 
 function writeMessage(msg) {
   process.stdout.write(`${JSON.stringify(msg)}\n`);
@@ -83,7 +97,7 @@ async function forwardJsonRpc(rawLine) {
 
   try {
     const res = await fetch(endpoint, {
-      method: 'POST',
+      method: 'POST', redirect:'error', signal: AbortSignal.timeout(90000),
       headers,
       body: JSON.stringify(parsed),
     });
@@ -118,7 +132,7 @@ async function forwardJsonRpc(rawLine) {
         writeMessage({
           jsonrpc: '2.0',
           id: parsed.id,
-          error: { code: -32603, message: `Upstream HTTP ${res.status}: ${text.slice(0, 240)}` },
+          error: { code: -32603, message: `Unexpected mail response (HTTP ${res.status}). Check order status before retrying.` },
         });
       }
       return;
@@ -146,7 +160,7 @@ async function forwardJsonRpc(rawLine) {
       writeMessage({
         jsonrpc: '2.0',
         id: parsed.id,
-        error: { code: -32603, message: `Network error reaching ${endpoint}: ${err.message}` },
+        error: { code: -32603, message: 'Connection interrupted. Check order status before retrying.' },
       });
     }
   }

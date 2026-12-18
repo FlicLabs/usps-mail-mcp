@@ -1,17 +1,12 @@
 ---
 name: usps-physical-mail
 description: >-
-  Send real physical USPS mail from any AI agent with zero API key and zero signup via
-  https://mcpmails.com/mcp/physical (or npx -y usps-mail-mcp): First-Class letters ($2.49),
-  Handwritten Letters in windowless envelopes with real Forever stamps ($5.99), USPS Certified
-  Mail with Electronic Return Receipt ($12.99), 4x6/6x9/6x11 photo postcards ($1.99),
-  self-mailers, and USPS EDDM carrier-route drops — returning instant 300 DPI proofs plus a
-  1-click Stripe Checkout URL and autonomous Base Mainnet USDC (x402) invoice.
+  Get free USPS quotes and PDF proofs. Pay with Stripe or USDC on Base to send mail.
 license: MIT
 compatibility: Works with any MCP client supporting Streamable HTTP or Node.js 18+ stdio (Claude Code, Claude Desktop, ChatGPT, Cursor, Codex, Windsurf, Cline, Zed, VS Code, Antigravity, OpenClaw).
 metadata:
   author: FlicLabs
-  version: "1.1.0"
+  version: "1.5.0"
   homepage: https://mcpmails.com/physical
   repository: https://github.com/FlicLabs/usps-mail-mcp
 ---
@@ -41,12 +36,19 @@ Use this skill whenever a user asks you to print and mail real physical USPS mai
 
 ## Workflow
 
-1. **Optional Quote / Address Check:** Call `physical_verify_address`, `physical_estimate_postage`, or `physical_list_handwriting_styles` (for handwritten styles: `friendly_print`, `natural_cursive`, `relaxed_script`, `bold_personal`, `neat_journal`, `casual_pen`, `flowing_letter`, `warm_card`; inks: `blue`, `black`, `green`, `purple`, `red`).
-2. **Stage Mailpiece in One Call:** Call `physical_create_handwritten_letter`, `physical_create_letter`, `physical_create_postcard`, `physical_create_self_mailer`, or `physical_create_eddm_plan`.
-3. **Share Proof + 1-Click Payment Link (or Pay via x402):**
-   - Every create call automatically returns:
-     - `proofPdfUrl` — clickable 300 DPI edge-rendered PDF proof
-     - `proofShareUrl` — shareable Delivery Proof Vault & live USPS tracking page
-     - `checkoutUrl` — 1-click Stripe Checkout URL (Apple Pay, Google Pay, Stripe Link, Card) that prints and dispatches via USPS immediately on payment
-     - `x402` — Base Mainnet USDC (`eip155:8453`) payment details for autonomous settlement via `physical_settle_crypto_payment`
-4. **Never claim a letter was mailed until payment settles** (via Stripe Checkout, `physical_settle_crypto_payment`, or a valid `$5` voucher via `physical_send_with_voucher`).
+Use `/mcp` for postal mail and email or `/mcp/physical` for postal mail only. Guests can get quotes and proofs. Adding `?profile=full` lists more tools without granting permissions. Keep agent keys, guest tokens, postal addresses, proof links and signatures private.
+
+Free checks cover U.S. address format only. Signed-in physical mail subscribers get 25 deliverability checks per calendar month, then format checks only.
+
+Before checkout, get the user’s approval to mail this proof to this recipient at the quoted total. Call `physical_create_checkout` with `mailpieceId` or `campaignId`.
+
+For Stripe, set `paymentRail` to `stripe`. Give the user the checkout link. Paying releases the order for mailing.
+
+Base payments are public. Automatic x402 settlement is unavailable. Use a wallet that can sign messages. Exchange withdrawals won’t work.
+
+1. Set `paymentRail` to `x402` to get an invoice.
+2. Send the exact invoiced USDC amount to the invoice address on Base.
+3. Replace `{txHash}` in `authorization.message` with the lowercase transaction hash. Sign that exact text with `personal_sign` from the sending wallet.
+4. Repeat the same `x402` checkout call, adding `txHash` and `payerSignature` to verify payment and send mail.
+
+If verification fails, check the order and transfer status. Don’t send another payment if the first is pending or confirmed.
