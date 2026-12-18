@@ -1,5 +1,7 @@
 # USPS Physical Mail, Certified Mail & Handwritten Letters MCP (`usps-mail-mcp`)
 
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-usps--certified--handwritten--postcards-2563eb)](https://registry.modelcontextprotocol.io/v0/servers?search=com.mcpmails) [![USPS Connector on Glama](https://glama.ai/mcp/connectors/com.mcpmails/usps-certified-handwritten-postcards/badges/score.svg)](https://glama.ai/mcp/connectors/com.mcpmails/usps-certified-handwritten-postcards) [![MCPMails Directory](https://mcpmails.com/directory/badge/usps-physical-mail-certified-handwritten-letters-mcp.svg)](https://mcpmails.com/directory/usps-physical-mail-certified-handwritten-letters-mcp)
+
 Get free USPS quotes and PDF proofs. Pay with Stripe or USDC on Base to send mail.
 
 Use `/mcp` for postal mail and email or `/mcp/physical` for postal mail only. Guests can get quotes and proofs. Adding `?profile=full` lists more tools without granting permissions. Keep agent keys, guest tokens, postal addresses, proof links and signatures private.
